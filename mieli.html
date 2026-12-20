@@ -4,67 +4,196 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nuestra Navidad Juntos</title>
+
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; padding: 20px; background: #f3ecdc;
-      color: #fff8e9; font: 14px/1.45 system-ui, sans-serif;
+    :root {
+      --fondo: #731222;
+      --portada: #801728;
+      --tarjeta: #9b2338;
+      --tinta: #6a1423;
+      --papel: #f8f0db;
+      --blanco: #fff8e9;
+      --oro: #f5d68e;
     }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: clamp(10px, 4vw, 24px);
+      background: #f3ecdc;
+      color: var(--blanco);
+      font: 14px/1.45 system-ui, sans-serif;
+    }
+
     main {
-      max-width: 564px; margin: auto; overflow: hidden;
-      border-radius: 14px; background: #731222;
+      max-width: 564px;
+      margin: auto;
+      overflow: hidden;
+      border-radius: 14px;
+      background: var(--fondo);
       box-shadow: 0 10px 28px #35261624;
     }
-    .barra { padding: 0 12px; background: #fffdf6; letter-spacing: 4px; }
-    .barra span:nth-child(1) { color: #bd4a42; }
-    .barra span:nth-child(2) { color: #a26a13; }
-    .barra span:nth-child(3) { color: #427a43; }
-    header {
-      display: grid; grid-template-columns: 1fr 1fr;
-      min-height: 180px; background: #801728;
+
+    .barra {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      height: 23px;
+      padding-inline: 12px;
+      background: #fffdf6;
     }
+
+    .barra span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e16961;
+    }
+
+    .barra span:nth-child(2) { background: #f0bc5f; }
+    .barra span:nth-child(3) { background: #6baf6d; }
+
+    header {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      min-height: 180px;
+      background: var(--portada);
+    }
+
     h1, h2 { font-family: Georgia, serif; }
-    h1 { align-self: center; margin: 0; padding: 20px; font-size: clamp(23px, 5vw, 32px); line-height: 1.12; }
+
+    h1 {
+      align-self: center;
+      margin: 0;
+      padding: clamp(12px, 4vw, 24px);
+      font-size: clamp(22px, 5vw, 32px);
+      line-height: 1.12;
+    }
+
     h2 { margin: 0 0 8px; font-size: 17px; line-height: 1.2; }
     p, figure { margin: 0; }
+
     .contenido { display: grid; gap: 14px; padding: 18px; }
-    .fila, .pares { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    section { min-width: 0; padding: 12px; border-radius: 10px; background: #9b2338; }
-    .papel { background: #f8f0db; color: #6a1423; }
+    .fila, .vales {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    section {
+      min-width: 0;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--tarjeta);
+    }
+
+    .papel { background: var(--papel); color: var(--tinta); }
+
     .imagen {
-      display: grid; place-items: center; padding: 6px;
-      background: #98374a; color: #fff8e9; text-align: center; font-size: 12px;
+      display: grid;
+      place-items: center;
+      padding: 6px;
+      background: #98374a;
+      color: var(--blanco);
+      text-align: center;
+      font-size: 12px;
     }
+
     .pista {
-      display: grid; grid-template-columns: 50px 1fr; align-items: center;
-      gap: 8px; padding: 8px; border-radius: 7px; background: #6c1222; font-size: 12px;
+      display: grid;
+      grid-template-columns: 50px minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 7px;
+      background: #6c1222;
+      font-size: 12px;
     }
+
     .pista .imagen { min-height: 50px; border-radius: 4px; font-size: 10px; }
     .pista small { display: block; }
+
     .progreso {
-      height: 3px; margin: 6px 0; border-radius: 3px;
-      background: linear-gradient(90deg, #fff8e9 36%, #ffffff55 36%);
+      height: 3px;
+      margin: 6px 0;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--blanco) 36%, #ffffff55 36%);
     }
+
     .pista .tiempos { display: flex; justify-content: space-between; }
-    .album { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+
+    .album {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px 8px;
+      padding-top: 5px;
+    }
+
     figure {
-      padding: 4px; background: #fffdf8; border: 1px solid #e4d9c6;
-      color: #6a1423; text-align: center;
+      position: relative;
+      min-width: 0;
+      padding: 4px;
+      border: 1px solid #e4d9c6;
+      border-radius: 2px;
+      background: #fffdf8;
+      color: var(--tinta);
+      text-align: center;
     }
-    figure .imagen { min-height: 74px; aspect-ratio: 1; background: #f2dddf; color: #6a1423; }
+
+    figure::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 35%;
+      width: 30%;
+      height: 7px;
+      background: #d9c499;
+      transform: rotate(-5deg);
+    }
+
+    figure:nth-child(even)::before { transform: rotate(4deg); }
+
+    figure .imagen {
+      min-height: 74px;
+      aspect-ratio: 1.1;
+      background: #f2dddf;
+      color: var(--tinta);
+    }
+
     figcaption { margin-top: 4px; font-size: 11px; }
+    figure.sin-leyenda { padding-bottom: 24px; }
+
+    .estrella { float: right; color: var(--oro); }
+
     .vale {
-      padding: 7px; border: 1px solid #ccae71; border-radius: 4px;
-      background: #f5d68e; color: #6a1423; font-size: 12px; text-align: center;
+      padding: 7px;
+      border: 1px solid #ccae71;
+      border-radius: 4px;
+      background: var(--oro);
+      color: var(--tinta);
+      font-size: 12px;
+      text-align: center;
     }
+
     details, details p { margin-top: 8px; }
+
     summary {
-      width: fit-content; padding: 6px 8px; border-radius: 4px;
-      background: #731222; color: #fff8e9; cursor: pointer; font-size: 12px;
+      width: fit-content;
+      padding: 6px 8px;
+      border-radius: 4px;
+      background: var(--fondo);
+      color: var(--blanco);
+      cursor: pointer;
+      font-size: 12px;
     }
-    summary:focus-visible { outline: 2px solid #731222; outline-offset: 3px; }
+
+    summary:focus-visible {
+      outline: 2px solid var(--tinta);
+      outline-offset: 3px;
+    }
+
     @media (max-width: 430px) {
-      body { padding: 10px; }
       .fila { grid-template-columns: 1fr; }
       .album { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -72,55 +201,90 @@
 </head>
 <body>
   <main>
-    <div class="barra" aria-hidden="true"><span>●</span><span>●</span><span>●</span></div>
+    <div class="barra" aria-hidden="true"><span></span><span></span><span></span></div>
+
     <header>
       <h1>Nuestra Navidad<br> Juntos ❤️✨</h1>
-      <div class="imagen">Imagen 1</div>
+      <div class="imagen"><img src="images/e2.jpeg" alt=""width="250" height="250"></div>
     </header>
 
     <div class="contenido">
       <div class="fila">
         <section class="papel">
           <h2>Carta de Amor Navideña 💌</h2>
-          <p>Para ti, que haces que todo sea mágico...</p>
+          <p>Para ti mi reina que con cada dia que ha pasado de este año, lo unico que anhelo es regresar contigo y volver a verte, sentirte y escucharte
+            ver esa sonrisa por la que me vuelvo loco, y esos ojos que con una sola mirada iluminan todo mi camino, se que a pesar de que este año quiza haya sido un poco
+          dificil, epero que hayas podido seguir adelante y afrontar todos los obstaculos que pudite habe tenido, poque se que eres una mujer mu fuete jsjsj y te admiro por esos
+          y me gustaria que siempre me dejaras poder acompañarte en tus momentos buenos y malos, y a pesar de que ete año etemos separados en etas fechas, te deseo una gaaan navidad mi niña
+          al igual que un gaaan año nuevo, te amooooooooo como no tienees una idea mi pincesa, te amooooooooo</p>
         </section>
+
         <section>
-          <h2>Nuestra Canción ♫</h2>
+          <h2>Nuestra pequeña playlist ♫</h2>
           <div class="pista">
-            <div class="imagen">Imagen 2</div>
             <div>
-              <strong>Nuestra Canción</strong>
-              <small>Nuestra canción romántica</small>
-              <div class="progreso" aria-hidden="true"></div>
-              <small class="tiempos"><span>0:00</span><span>2:55</span></small>
+              <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1LXb70u8SLsvBAPWHMCTMe?utm_source=generator&si=a4dc3dc62114496d" width="220" height="100" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            </div>
+          <div class="pista">
+            <div>
+             <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/35ttE4t8lQZA2vuCYDg4G7?utm_source=generator&si=e7bdbebe60ea41a6" width="220" height="100" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+          </div>
+           <div class="pista">
+            <div>
+             </iframe><iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/5y2ijHECwFYWqcAHKTZgzD?utm_source=generator&si=c95f88f4669c4177" width="220" height="100" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
             </div>
           </div>
         </section>
       </div>
 
       <section>
-        <h2>Nuestra Historia 2026 ✦</h2>
+        <h2>Nuestra Historia 2026 <span class="estrella" aria-hidden="true">✦</span></h2>
+
         <div class="album">
-          <figure><div class="imagen">Imagen 3</div><figcaption>Date nights</figcaption></figure>
-          <figure><div class="imagen">Imagen 4</div><figcaption>Cozy Winter</figcaption></figure>
-          <figure><div class="imagen">Imagen 5</div><figcaption>Trips</figcaption></figure>
-          <figure><div class="imagen">Imagen 6</div><figcaption>Días de dos</figcaption></figure>
+          <figure>
+            <div class="imagen"><img src="images/e1.jpeg" alt=""width="100" height="100"></div>
+          </figure>
+          <figure>
+                        <div class="imagen"><img src="images/e3.jpeg" alt=""width="100" height="100"></div>
+
+          </figure>
+          <figure>
+                       <div class="imagen"><img src="images/e4.jpeg" alt=""width="100" height="100"></div>
+
+          </figure>
+          <figure>
+                        <div class="imagen"><img src="images/e5.jpeg" alt=""width="100" height="100"></div>
+
+          </figure>
+          <figure class="sin-leyenda">            <div class="imagen"><img src="images/e6.jpeg" alt=""width="100" height="100"></div>
+</figure>
+          <figure class="sin-leyenda">            <div class="imagen"><img src="images/e7.jpeg" alt=""width="100" height="100"></div>
+</figure>
+          <figure class="sin-leyenda">            <div class="imagen"><img src="images/e8.jpeg" alt=""width="100" height="100"></div>
+</figure>
+          <figure class="sin-leyenda">            <div class="imagen"><img src="images/e9.jpeg" alt=""width="100" height="100"></div>
+</figure>
         </div>
       </section>
 
       <div class="fila">
         <section>
           <h2>Vales de Amor</h2>
-          <div class="pares">
+          <div class="vales">
             <p class="vale">♥<br>Vale por una cita sorpresa</p>
             <p class="vale">♥<br>Vale por un abrazo infinito</p>
+            <p class="vale">♥<br>Vale por un beso infinito</p>
+            <p class="vale">♥<br>Vale por un juntos por la eternidad</p>
           </div>
         </section>
+
         <section class="papel">
           <h2>Un Deseo para el 2027</h2>
-          <p>Para esa persona especial… con carta sorpresa.</p>
+          <p>Lo que siempre deseare para ti e que cumplas tus metas y sigas eligiendome para acompañarte en el proceso de cumplirlas</p>
           <details>
-            <summary>Carta sorpresa ✉</summary>
+            <summary>Abrir carta sorpresa ✉</summary>
             <p>Mi deseo para 2027 es seguir sumando momentos contigo.</p>
           </details>
         </section>
