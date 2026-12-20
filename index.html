@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+  <title>Inicia sesión | Nuestra Navidad</title>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --pino: #183b29;
+      --burdeos: #801728;
+      --oro: #f2d38b;
+      --crema: #fffdf8;
+      --arena: #f3ecdc;
+      --muted: #56645b;
+      font-family: system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    h1, h2, p { margin: 0; }
+    button, input { font: inherit; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding: clamp(16px, 5vw, 44px);
+      display: grid;
+      place-items: center;
+      background: var(--arena);
+      color: var(--pino);
+    }
+
+    .login {
+      display: grid;
+      grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
+      width: min(100%, 912px);
+      min-height: 532px;
+      overflow: hidden;
+      border-radius: 24px;
+      background: var(--crema);
+      box-shadow: 0 14px 40px #183b2912;
+    }
+
+    .bienvenida {
+      padding: 0 36px 36px;
+      background: var(--pino);
+      color: var(--crema);
+    }
+
+    .adornos {
+      position: relative;
+      height: 284px;
+      margin-inline: -36px;
+    }
+
+    .esfera {
+      position: absolute;
+      top: var(--hilo);
+      left: var(--x);
+      width: var(--diametro);
+      aspect-ratio: 1;
+      transform: translateX(-50%);
+      border: 1px solid var(--borde);
+      border-radius: 50%;
+      background: var(--tono);
+    }
+
+    .esfera::before {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      width: 1px;
+      height: var(--hilo);
+      background: #ba9c60;
+    }
+
+    .esfera::after {
+      content: "";
+      position: absolute;
+      bottom: calc(100% - 1px);
+      left: 50%;
+      width: 16px;
+      height: 8px;
+      transform: translateX(-50%);
+      border-radius: 2px 2px 0 0;
+      background: var(--oro);
+    }
+
+    .esfera.roja {
+      --x: 32%; --hilo: 121px; --diametro: 100px;
+      --borde: #cf9f70; --tono: var(--burdeos);
+    }
+
+    .esfera.verde {
+      --x: 62%; --hilo: 170px; --diametro: 72px;
+      --borde: var(--oro); --tono: #28513b;
+    }
+
+    .destello {
+      position: absolute;
+      top: var(--y, 50%);
+      left: var(--x, 50%);
+      width: var(--tam, 10px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%) rotate(45deg);
+      background: var(--oro);
+    }
+
+    .etiqueta {
+      color: var(--burdeos);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .bienvenida .etiqueta { color: var(--oro); }
+
+    h1, h2 {
+      margin-top: 8px;
+      font-family: Georgia, serif;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.08;
+    }
+
+    .bajada {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.55;
+    }
+
+    .bienvenida .bajada { color: #e3e7d9; }
+
+    .acceso {
+      align-self: center;
+      padding: clamp(28px, 6vw, 76px);
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .campo { display: grid; gap: 7px; }
+    label { font-size: .85rem; font-weight: 650; }
+
+    input, .clave {
+      width: 100%;
+      min-width: 0;
+      min-height: 48px;
+      border: 1px solid #a1a899;
+      border-radius: 9px;
+      background: var(--crema);
+    }
+
+    input {
+      padding: 0 12px;
+      color: var(--pino);
+    }
+
+    input::placeholder { color: var(--muted); }
+
+    .clave {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+
+    .clave input { border: 0; background: transparent; }
+
+    .mostrar {
+      min-height: 44px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--burdeos);
+      font-size: .85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .entrar {
+      min-height: 48px;
+      margin-top: 6px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--burdeos);
+      color: var(--crema);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .entrar:hover { background: #681222; }
+
+    :is(input, button):focus-visible {
+      outline: 2px solid var(--pino);
+      outline-offset: 3px;
+    }
+
+    #estado {
+      color: var(--muted);
+      font-size: .8rem;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 680px) {
+      .login { grid-template-columns: 1fr; }
+      .bienvenida { padding: 0 24px 24px; }
+      .adornos { height: 168px; margin-inline: -24px; }
+      .esfera.roja { --hilo: 45px; --diametro: 76px; }
+      .esfera.verde { --hilo: 76px; --diametro: 56px; }
+      .acceso { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="login">
+    <section class="bienvenida" aria-labelledby="bienvenida">
+      <div class="adornos" aria-hidden="true">
+        <div class="esfera roja"><span class="destello" style="--tam:15px"></span></div>
+        <div class="esfera verde"><span class="destello"></span></div>
+        <span class="destello" style="--x:81%; --y:40%; --tam:8px"></span>
+        <span class="destello" style="--x:14%; --y:86%; --tam:7px"></span>
+        <span class="destello" style="--x:80%; --y:87%; --tam:5px"></span>
+      </div>
+
+      <p class="etiqueta">Nuestra Navidad</p>
+      <h2 id="bienvenida">Que comience<br> la Navidad.</h2>
+      <p class="bajada">
+        Un lugar para guardar cartas, canciones y recuerdos de estas fiestas.
+      </p>
+    </section>
+
+    <section class="acceso" aria-labelledby="titulo">
+      <p class="etiqueta">Acceso</p>
+      <h1 id="titulo">Inicia sesión</h1>
+      
+
+      <form id="formulario" aria-describedby="estado">
+        <div class="campo">
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" type="email" autocomplete="username"
+                 placeholder="tu@email.com" required>
+        </div>
+
+        <div class="campo">
+          <label for="clave">Contraseña</label>
+          <div class="clave">
+            <input id="clave" type="password" autocomplete="current-password"
+                   placeholder="Escribe tu contraseña" required>
+            <button class="mostrar" id="mostrar" type="button"
+                    aria-controls="clave" aria-label="Mostrar contraseña">
+              Mostrar
+            </button>
+          </div>
+        </div>
+
+        <button class="entrar" type="submit">Entrar</button>
+        <p id="estado" role="status">Vista de demostración · No se envían tus datos.</p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const formulario = document.querySelector("#formulario");
+    const clave = document.querySelector("#clave");
+    const mostrar = document.querySelector("#mostrar");
+    const estado = document.querySelector("#estado");
+    const correo = document.querySelector("#correo");
+
+    // Define aquí las credenciales y la página a la que redirigen
+    const cuentas = [
+      {
+        correo: "joss@gmail.com",
+        clave: "josse",
+        destino: "mejoramig.html"
+      },
+      {
+        correo: "sam@gmail.com",
+        clave: "sampoio",
+        destino: "mejoramiga.html"
+      }
+    ];
+
+    function cambiarVisibilidad(visible) {
+      clave.type = visible ? "text" : "password";
+      mostrar.textContent = visible ? "Ocultar" : "Mostrar";
+      mostrar.setAttribute(
+        "aria-label",
+        visible ? "Ocultar contraseña" : "Mostrar contraseña"
+      );
+    }
+
+    mostrar.addEventListener("click", () => {
+      cambiarVisibilidad(clave.type === "password");
+    });
+
+    formulario.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+
+      const correoIngresado = correo.value.trim().toLowerCase();
+      const claveIngresada = clave.value;
+
+      const usuarioValido = cuentas.find(
+        (c) => c.correo.toLowerCase() === correoIngresado && c.clave === claveIngresada
+      );
+
+      if (usuarioValido) {
+        estado.style.color = "#183b29";
+        estado.textContent = "Acceso correcto. Redirigiendo...";
+        window.location.href = usuarioValido.destino;
+      } else {
+        clave.value = "";
+        cambiarVisibilidad(false);
+        estado.style.color = "#801728";
+        estado.textContent = "Correo o contraseña incorrectos.";
+      }
+    });
+  </script>
+</body>
+</html>
